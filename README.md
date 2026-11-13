@@ -17,6 +17,7 @@ Kein JavaScript, keine Cookies, keine externen Abrufe. Gemeinsames acta-CI mit a
 | `src/build.py` | baut die Seiten; enthält die Seitenliste mit Titel und Beschreibung |
 | `assets/site.css` | Gestaltung |
 | `assets/brand/`, `assets/fonts/` | Logo, Favicon, OG-Bild, Schriften (OFL) |
+| `CI.md` | komplettes CI in einer Datei: Farben, Schrift, Logo-Regeln, alle SVGs |
 | `*.html` im Wurzelverzeichnis, `en/*.html` | **generiert**, nicht direkt bearbeiten |
 
 ```bash
