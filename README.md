@@ -1,8 +1,9 @@
 # acta-homepage — actasystems.eu
 
-Statische Firmenseite von acta.systems: KI für technische Dokumente in Industrie-KMU.
+Statische Firmenseite von acta.systems: fünf Produkte (Oma, Gym, Kraftkost, Clipper, Lotse), die Arbeitsweise mit
+KI-Agenten und die Auswertung technischer Dokumente für Industriebetriebe.
 Kein JavaScript, keine Cookies, keine externen Abrufe. Gemeinsames acta-CI mit acta.lab
-(Petrol `#285d66`, Tinte `#071012`, Papier `#f7f6f2`, Inter und JetBrains Mono selbst gehostet).
+(Petrol `#285d66`, Tinte `#071012`, Papier `#f7f4ef`, Inter und JetBrains Mono selbst gehostet).
 „systems“ hat immer eine andere Farbe als „acta“: auf hellem Grund Petrol, auf dunklem `#8fb4ba`.
 
 ## Aufbau
@@ -13,9 +14,10 @@ Kein JavaScript, keine Cookies, keine externen Abrufe. Gemeinsames acta-CI mit a
 | `src/pages-en/*.html` | englische Fassung, gleiche Dateinamen; Ausgabe unter `en/` mit englischen Dateinamen |
 | `src/layout-en.html`, `src/partials-en/` | englischer Rahmen und englische Grafiken |
 | `src/layout.html` | Kopf, Navigation und Fuß für alle Seiten |
-| `src/partials/*.svg` | Grafiken der Beispiele, eingebunden mit `{{PART:name}}` |
+| `src/partials/*` | Produktskizzen (`p-*.html`) und Grafiken der Beispiele, eingebunden mit `{{PART:name}}` |
 | `src/build.py` | baut die Seiten; enthält die Seitenliste mit Titel und Beschreibung |
 | `assets/site.css` | Gestaltung |
+| `assets/familie.css` | Leiste und Abschlussblock, die alle drei Seiten verbinden (cabbagebaggage.net, actalab.org, actasystems.eu). In allen drei Projekten identisch halten |
 | `assets/brand/`, `assets/fonts/` | Logo, Favicon, OG-Bild, Schriften (OFL) |
 | `*.html` im Wurzelverzeichnis, `en/*.html` | **generiert**, nicht direkt bearbeiten |
 

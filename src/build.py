@@ -8,7 +8,7 @@ Stil:     assets/site.css
 Aufruf:   python3 src/build.py      → schreibt <name>.html ins Repo-Wurzelverzeichnis
 
 Platzhalter in Seiten: {{SHOP}} (Webshop-Adresse), {{LOGO}} (Logo als SVG),
-{{PART:name}} (fügt src/partials/name.svg ein).
+{{PART:name}} (fügt src/partials/name.svg oder name.html ein).
 "acta.systems" im sichtbaren Text wird automatisch zweifarbig gesetzt.
 """
 import pathlib, re
@@ -20,32 +20,32 @@ BASE = "https://actasystems.eu"
 
 # Datei, Seitentitel, Beschreibung, aktiver Menüpunkt
 PAGES = [
-    ("index", "acta.systems – KI für technische Dokumente in Industrie-KMU",
-     "acta.systems wertet Prüfberichte, Zeichnungen und technische Unterlagen mit KI aus. Festpreis-Pakete vom Check bis zum Betrieb, gehostet in der EU, jede Antwort mit Quelle.", ""),
+    ("index", "acta.systems – Software, gebaut und betrieben mit KI-Agenten",
+     "acta.systems entwickelt Oma, Gym, Kraftkost, Clipper und Lotse mit KI-Agenten und wertet technische Dokumente für Industriebetriebe aus.", ""),
     ("leistungen", "Leistungen und Preise – acta.systems",
      "Sieben Pakete mit festem Umfang, fester Lieferzeit und Festpreis: Dokumenten-Check, Sicherheitscheck, Pipeline- und Wissensassistent-Pilot, Betrieb.", "leistungen"),
     ("beispiele", "Beispiele – acta.systems",
-     "Drei Beispiele aus der Praxis: Prüfberichte auswerten, Schriftfelder aus technischen Zeichnungen lesen, Fristen aus Dokumenten erkennen und erinnern.", "beispiele"),
+     "Drei Beispiele aus der Praxis: Prüfberichte auswerten, Schriftfelder aus technischen Zeichnungen lesen, Fristen aus Dokumenten erkennen und erinnern.", "leistungen"),
     ("beispiel-pruefberichte", "Beispiel: Prüfberichte automatisch auswerten – acta.systems",
-     "Wie aus gescannten Prüfberichten ein Datensatz mit Quellenangabe für das ERP wird, und was dabei nicht automatisch passiert.", "beispiele"),
+     "Wie aus gescannten Prüfberichten ein Datensatz mit Quellenangabe für das ERP wird, und was dabei nicht automatisch passiert.", "leistungen"),
     ("beispiel-zeichnungen", "Beispiel: Daten aus technischen Zeichnungen – acta.systems",
-     "Schriftfeld, Werkstoff, Revision und Toleranzangaben aus technischen Zeichnungen lesen und Revisionsstände vergleichen.", "beispiele"),
+     "Schriftfeld, Werkstoff, Revision und Toleranzangaben aus technischen Zeichnungen lesen und Revisionsstände vergleichen.", "leistungen"),
     ("beispiel-fristen", "Beispiel: Fristen erkennen und erinnern – acta.systems",
-     "Prüf-, Kalibrier- und Kündigungsfristen aus Bescheinigungen und Verträgen lesen und rechtzeitig daran erinnern.", "beispiele"),
+     "Prüf-, Kalibrier- und Kündigungsfristen aus Bescheinigungen und Verträgen lesen und rechtzeitig daran erinnern.", "leistungen"),
     ("vorgehen", "Vorgehen – acta.systems",
-     "Vom Erstgespräch über Check und Pilot bis zum Betrieb: Ablauf, Abnahme, Datenschutz und Sicherheit.", "vorgehen"),
+     "Vom Erstgespräch über Check und Pilot bis zum Betrieb: Ablauf, Abnahme, Datenschutz und Sicherheit.", "leistungen"),
     ("ueber-uns", "Über uns – acta.systems",
      "Wer hinter acta.systems steht und wie wir arbeiten.", "ueber-uns"),
     ("faq", "Häufige Fragen – acta.systems",
-     "Antworten zu Daten, Ablauf, Preisen, Abnahme und Technik.", "faq"),
+     "Antworten zu Daten, Ablauf, Preisen, Abnahme und Technik.", "leistungen"),
     ("kontakt", "Kontakt – acta.systems",
      "Erstgespräch vereinbaren oder eine Frage stellen.", "kontakt"),
     ("impressum", "Impressum – acta.systems", "Impressum und Offenlegung.", ""),
     ("datenschutz", "Datenschutz – acta.systems", "Datenschutzinformation für diese Website.", ""),
 ]
 
-NAV = [("leistungen", "Leistungen"), ("beispiele", "Beispiele"), ("vorgehen", "Vorgehen"),
-       ("ueber-uns", "Über uns"), ("faq", "FAQ"), ("kontakt", "Kontakt")]
+NAV = [("index#produkte", "Produkte"), ("index#arbeitsweise", "Arbeitsweise"), ("leistungen", "Für Industrie"),
+       ("ueber-uns", "Über uns"), ("kontakt", "Kontakt")]
 
 # ---------- Englisch (Ausgabe unter /en/) ----------
 # Quell-Schlüssel (deutsch) → englischer Dateiname. Links in src/pages-en/ verwenden die deutschen
@@ -55,8 +55,8 @@ EN_NAMES = {"index": "index", "leistungen": "services", "beispiele": "examples",
             "beispiel-fristen": "example-deadlines", "vorgehen": "process", "ueber-uns": "about",
             "faq": "faq", "kontakt": "contact", "impressum": "imprint", "datenschutz": "privacy"}
 EN_META = {
-    "index": ("acta.systems – AI for technical documents in industrial SMEs",
-              "acta.systems extracts data from inspection reports, drawings and technical documents. Fixed-price packages from first check to operation, hosted in the EU, every answer with its source."),
+    "index": ("acta.systems – software built and run with AI agents",
+              "acta.systems develops Oma, Gym, Kraftkost, Clipper and Lotse with AI agents and extracts data from technical documents for industrial companies."),
     "leistungen": ("Services and prices – acta.systems",
                    "Seven packages with fixed scope, fixed delivery time and fixed price: document check, security check, pipeline and knowledge assistant pilots, operation."),
     "beispiele": ("Examples – acta.systems",
@@ -74,15 +74,18 @@ EN_META = {
     "impressum": ("Imprint – acta.systems", "Legal notice and disclosure."),
     "datenschutz": ("Privacy – acta.systems", "Privacy information for this website."),
 }
-NAV_EN = [("leistungen", "Services"), ("beispiele", "Examples"), ("vorgehen", "Process"),
-          ("ueber-uns", "About"), ("faq", "FAQ"), ("kontakt", "Contact")]
+NAV_EN = [("index#produkte", "Products"), ("index#arbeitsweise", "How we work"), ("leistungen", "For industry"),
+          ("ueber-uns", "About"), ("kontakt", "Contact")]
 
 
 def nav_html(active, nav=None, names=None):
     nav = nav or NAV
     names = names or {k: k for k, _ in NAV + [("index", "")]}
+    def link(k):
+        page, _, anchor = k.partition("#")
+        return f"{names.get(page, page)}.html" + (f"#{anchor}" if anchor else "")
     return "".join(
-        f'<a href="{names.get(k, k)}.html"{" aria-current=\"page\"" if k == active else ""}>{t}</a>' for k, t in nav)
+        f'<a href="{link(k)}"{" aria-current=\"page\"" if k == active else ""}>{t}</a>' for k, t in nav)
 
 
 def brand_words(html):
@@ -106,10 +109,14 @@ def render(lang, name, title, desc, active):
     logo = (SRC / "logo.svg").read_text(encoding="utf-8")
     body = (SRC / ("pages-en" if en else "pages") / f"{name}.html").read_text(encoding="utf-8")
     def part(m):
-        f = SRC / "partials-en" / f"{m.group(1)}.svg"
-        if not (en and f.exists()):
-            f = SRC / "partials" / f"{m.group(1)}.svg"
-        return f.read_text(encoding="utf-8")
+        # Skizzen gibt es als .svg oder .html, englische Fassungen haben Vorrang
+        dirs = (["partials-en"] if en else []) + ["partials"]
+        for d in dirs:
+            for ext in ("svg", "html"):
+                f = SRC / d / f"{m.group(1)}.{ext}"
+                if f.exists():
+                    return f.read_text(encoding="utf-8").strip()
+        raise FileNotFoundError(m.group(1))
     body = re.sub(r"\{\{PART:([\w-]+)\}\}", part, body)
     html = (layout.replace("{{TITLE}}", title).replace("{{DESC}}", desc).replace("{{URL}}", page_url(lang, name))
             .replace("{{URL_DE}}", page_url("de", name)).replace("{{URL_EN}}", page_url("en", name))
