@@ -7,7 +7,7 @@ Stil:     assets/site.css
 
 Aufruf:   python3 src/build.py      → schreibt <name>.html ins Repo-Wurzelverzeichnis
 
-Platzhalter in Seiten: {{SHOP}} (Webshop-Adresse), {{LOGO}} (Logo als SVG),
+Platzhalter in Seiten: {{LOGO}} (Logo als SVG),
 {{PART:name}} (fügt src/partials/name.svg oder name.html ein).
 "acta.systems" im sichtbaren Text wird automatisch zweifarbig gesetzt.
 """
@@ -15,66 +15,57 @@ import pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
-SHOP = "https://shop.actasystems.eu"
 BASE = "https://actasystems.eu"
 
 # Datei, Seitentitel, Beschreibung, aktiver Menüpunkt
 PAGES = [
     ("index", "acta.systems – Software, gebaut und betrieben mit KI-Agenten",
-     "acta.systems entwickelt Oma, Gym, Kraftkost, Clipper und Lotse mit KI-Agenten und wertet technische Dokumente für Industriebetriebe aus.", ""),
-    ("leistungen", "Leistungen und Preise – acta.systems",
-     "Sieben Pakete mit festem Umfang, fester Lieferzeit und Festpreis: Dokumenten-Check, Sicherheitscheck, Pipeline- und Wissensassistent-Pilot, Betrieb.", "leistungen"),
-    ("beispiele", "Beispiele – acta.systems",
-     "Drei Beispiele aus der Praxis: Prüfberichte auswerten, Schriftfelder aus technischen Zeichnungen lesen, Fristen aus Dokumenten erkennen und erinnern.", "leistungen"),
-    ("beispiel-pruefberichte", "Beispiel: Prüfberichte automatisch auswerten – acta.systems",
-     "Wie aus gescannten Prüfberichten ein Datensatz mit Quellenangabe für das ERP wird, und was dabei nicht automatisch passiert.", "leistungen"),
-    ("beispiel-zeichnungen", "Beispiel: Daten aus technischen Zeichnungen – acta.systems",
-     "Schriftfeld, Werkstoff, Revision und Toleranzangaben aus technischen Zeichnungen lesen und Revisionsstände vergleichen.", "leistungen"),
-    ("beispiel-fristen", "Beispiel: Fristen erkennen und erinnern – acta.systems",
-     "Prüf-, Kalibrier- und Kündigungsfristen aus Bescheinigungen und Verträgen lesen und rechtzeitig daran erinnern.", "leistungen"),
-    ("vorgehen", "Vorgehen – acta.systems",
-     "Vom Erstgespräch über Check und Pilot bis zum Betrieb: Ablauf, Abnahme, Datenschutz und Sicherheit.", "leistungen"),
+     "acta.systems entwickelt Oma, Gym, Kraftkost, Clipper und Lotse mit KI-Agenten. Dazu Demos für die Industrie.", ""),
+    ("beispiele", "Automatisierungs-Use-Cases für die Industrie – acta.systems",
+     "Drei Demos mit erfundenen Daten: Berichte lesen, Zeichnungen verstehen, Termine im Blick behalten.", ""),
+    ("beispiel-pruefberichte", "Demo: Berichte lesen – acta.systems",
+     "Wie ein Agent Werte aus Berichten liest und Unsicheres markiert.", ""),
+    ("beispiel-zeichnungen", "Demo: Zeichnungen verstehen – acta.systems",
+     "Wie ein Agent Angaben aus Zeichnungen liest und Versionen vergleicht.", ""),
+    ("beispiel-fristen", "Demo: Termine im Blick behalten – acta.systems",
+     "Wie ein Agent Fristen in Dokumenten erkennt und daran erinnert.", ""),
     ("ueber-uns", "Über uns – acta.systems",
-     "Wer hinter acta.systems steht und wie wir arbeiten.", "ueber-uns"),
-    ("faq", "Häufige Fragen – acta.systems",
-     "Antworten zu Daten, Ablauf, Preisen, Abnahme und Technik.", "leistungen"),
+     "Woher die Produkte von acta.systems kommen und wie mit KI-Agenten gearbeitet wird.", "ueber-uns"),
     ("kontakt", "Kontakt – acta.systems",
-     "Erstgespräch vereinbaren oder eine Frage stellen.", "kontakt"),
+     "Fragen und Hinweise an acta.systems.", "kontakt"),
     ("impressum", "Impressum – acta.systems", "Impressum und Offenlegung.", ""),
     ("datenschutz", "Datenschutz – acta.systems", "Datenschutzinformation für diese Website.", ""),
 ]
 
-NAV = [("index#produkte", "Produkte"), ("index#arbeitsweise", "Arbeitsweise"), ("leistungen", "Für Industrie"),
+NAV = [("index#produkte", "Produkte"), ("index#arbeitsweise", "Arbeitsweise"), ("index#industrie", "Industrie"),
        ("ueber-uns", "Über uns"), ("kontakt", "Kontakt")]
 
 # ---------- Englisch (Ausgabe unter /en/) ----------
 # Quell-Schlüssel (deutsch) → englischer Dateiname. Links in src/pages-en/ verwenden die deutschen
 # Schlüssel wie in src/pages/; build.py schreibt sie für /en/ auf die englischen Namen um.
-EN_NAMES = {"index": "index", "leistungen": "services", "beispiele": "examples",
+EN_NAMES = {"index": "index", "beispiele": "examples",
             "beispiel-pruefberichte": "example-inspection-reports", "beispiel-zeichnungen": "example-drawings",
-            "beispiel-fristen": "example-deadlines", "vorgehen": "process", "ueber-uns": "about",
-            "faq": "faq", "kontakt": "contact", "impressum": "imprint", "datenschutz": "privacy"}
+            "beispiel-fristen": "example-deadlines", "ueber-uns": "about",
+            "kontakt": "contact", "impressum": "imprint", "datenschutz": "privacy"}
 EN_META = {
     "index": ("acta.systems – software built and run with AI agents",
-              "acta.systems develops Oma, Gym, Kraftkost, Clipper and Lotse with AI agents and extracts data from technical documents for industrial companies."),
-    "leistungen": ("Services and prices – acta.systems",
-                   "Seven packages with fixed scope, fixed delivery time and fixed price: document check, security check, pipeline and knowledge assistant pilots, operation."),
-    "beispiele": ("Examples – acta.systems",
-                  "Three examples: reading inspection reports, title blocks of technical drawings, and deadlines in certificates and contracts."),
-    "beispiel-pruefberichte": ("Example: extracting inspection reports – acta.systems",
-                               "How scanned inspection reports become a record with source references for your ERP, and what is not automated."),
-    "beispiel-zeichnungen": ("Example: data from technical drawings – acta.systems",
-                             "Reading title block, material, revision and tolerances from technical drawings and comparing revisions."),
-    "beispiel-fristen": ("Example: finding deadlines and sending reminders – acta.systems",
-                         "Reading inspection, calibration and notice periods from certificates and contracts and reminding the right person in time."),
-    "vorgehen": ("Process – acta.systems", "From the first call through check and pilot to operation: steps, acceptance, data protection and security."),
-    "ueber-uns": ("About – acta.systems", "Who is behind acta.systems and how we work."),
-    "faq": ("FAQ – acta.systems", "Answers on data, process, prices, acceptance and technology."),
-    "kontakt": ("Contact – acta.systems", "Book an intro call or ask a question."),
+              "acta.systems develops Oma, Gym, Kraftkost, Clipper and Lotse with AI agents. Plus demos for industry."),
+    "beispiele": ("Automation use cases for industry – acta.systems",
+     "Three demos with invented data: reading reports, understanding drawings, keeping track of dates."),
+    "beispiel-pruefberichte": ("Demo: reading reports – acta.systems",
+     "How an agent reads values from reports and flags uncertain ones."),
+    "beispiel-zeichnungen": ("Demo: understanding drawings – acta.systems",
+     "How an agent reads details from drawings and compares versions."),
+    "beispiel-fristen": ("Demo: keeping track of dates – acta.systems",
+     "How an agent spots deadlines in documents and sends reminders."),
+    "ueber-uns": ("About – acta.systems",
+     "Where the products come from and how the work with AI agents is done."),
+    "kontakt": ("Contact – acta.systems",
+     "Questions and comments for acta.systems."),
     "impressum": ("Imprint – acta.systems", "Legal notice and disclosure."),
     "datenschutz": ("Privacy – acta.systems", "Privacy information for this website."),
 }
-NAV_EN = [("index#produkte", "Products"), ("index#arbeitsweise", "How we work"), ("leistungen", "For industry"),
+NAV_EN = [("index#produkte", "Products"), ("index#arbeitsweise", "How we work"), ("index#industrie", "Industry"),
           ("ueber-uns", "About"), ("kontakt", "Contact")]
 
 
@@ -129,7 +120,7 @@ def render(lang, name, title, desc, active):
         alt = "en/" + EN_NAMES[name] + ".html"
     html = html.replace("{{LANGLINK}}", alt)
     html = brand_words(html)
-    html = html.replace("{{LOGO}}", logo).replace("{{SHOP}}", SHOP)
+    html = html.replace("{{LOGO}}", logo)
     if en:
         # interne Links auf englische Dateinamen, Assets eine Ebene höher
         html = re.sub(r'href="([\w-]+)\.html(#[\w-]*)?"',

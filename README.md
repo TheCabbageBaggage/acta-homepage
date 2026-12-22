@@ -1,7 +1,7 @@
 # acta-homepage — actasystems.eu
 
-Statische Firmenseite von acta.systems: fünf Produkte (Oma, Gym, Kraftkost, Clipper, Lotse), die Arbeitsweise mit
-KI-Agenten und die Auswertung technischer Dokumente für Industriebetriebe.
+Statische Seite von acta.systems: fünf Produkte (Oma, Gym, Kraftkost, Clipper, Lotse), die Arbeitsweise mit
+KI-Agenten und Demos für die Industrie. Die Seite zeigt Projekte, sie enthält keine Angebote und keinen Shop.
 Kein JavaScript, keine Cookies, keine externen Abrufe. Gemeinsames acta-CI mit acta.lab
 (Petrol `#285d66`, Tinte `#071012`, Papier `#f7f4ef`, Inter und JetBrains Mono selbst gehostet).
 „systems“ hat immer eine andere Farbe als „acta“: auf hellem Grund Petrol, auf dunklem `#8fb4ba`.
@@ -25,21 +25,16 @@ Kein JavaScript, keine Cookies, keine externen Abrufe. Gemeinsames acta-CI mit a
 python3 src/build.py          # nach jeder Änderung an src/
 ```
 
-Seiten: Start, Leistungen, Beispiele (Prüfberichte, Zeichnungen, Fristen), Vorgehen,
-Über uns, FAQ, Kontakt, Impressum, Datenschutz. Impressum und Datenschutz sind Entwürfe
+Seiten: Start, Use Cases (Berichte, Zeichnungen, Termine), Über uns, Kontakt, Impressum,
+Datenschutz. Impressum und Datenschutz sind Entwürfe
 mit markierten Platzhaltern und müssen vor der Veröffentlichung ergänzt werden.
 
 ## Englische Fassung
 
-Seiten unter `/en/` (services, examples, process, about, faq, contact, imprint, privacy …).
+Seiten unter `/en/` (examples, about, contact, imprint, privacy …).
 Jede Seite hat einen Sprachumschalter DE/EN und `hreflang`-Verweise. Links in `src/pages-en/`
 behalten die deutschen Dateinamen, `build.py` schreibt sie auf die englischen um (`EN_NAMES`).
 Titel und Beschreibungen der englischen Seiten stehen in `EN_META`.
-
-## Webshop
-
-Bestell-Links zeigen auf `https://shop.actasystems.eu` (Konstante `SHOP` in `src/build.py`).
-Verwendete Routen laut Shop-Projektplan: `/pakete`, `/pakete/<slug>`, `/agb`, `/avv`, `/datenschutz`.
 
 ## Deploy
 

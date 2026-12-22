@@ -1,7 +1,7 @@
 <section class="page-head"><div class="wrap">
-  <p class="crumbs"><a href="index.html">Start</a> / <a href="beispiele.html">Beispiele</a> / Prüfberichte</p>
-  <h1>Prüfberichte automatisch auswerten</h1>
-  <p class="lead">Ein Zulieferer schickt zu jeder Lieferung einen Prüfbericht, mal als PDF, mal als Scan. Heute tippt jemand im Wareneingang die Werte ab. Eine Pipeline liest die Werte aus, gleicht sie mit den Sollwerten ab und stellt sie als Importdatei für das ERP bereit.</p>
+  <p class="crumbs"><a href="index.html">Start</a> / <a href="beispiele.html">Use Cases</a> / Berichte lesen</p>
+  <h1>Berichte lesen</h1>
+  <p class="lead">Berichte kommen als PDF, Scan oder Foto und sehen jedes Mal anders aus. Ein Agent kann die Werte trotzdem finden und ordnen.</p>
 </div></section>
 
 <section class="sec"><div class="wrap">
@@ -13,7 +13,7 @@
           <div class="sheet-h"><span>MESS- UND PRÜFPROTOKOLL</span><span>PB-2026-0412</span></div>
           <table>
             <tr><td>Lieferant</td><td>Muster Präzision GmbH</td></tr>
-            <tr><td>Bestellung</td><td>4500183321</td></tr>
+            <tr><td>Auftrag</td><td>4500183321</td></tr>
             <tr><td>Bauteil</td><td>Antriebswelle 40-118-03</td></tr>
             <tr><td>Charge</td><td>C-77310</td></tr>
             <tr class="hl"><td>Ø Lagersitz (Soll 50 k6)</td><td>50,012 mm</td></tr>
@@ -30,7 +30,7 @@
           <thead><tr><th>Feld</th><th>Wert</th><th class="src">Quelle</th></tr></thead>
           <tbody>
             <tr><td>Prüfnummer</td><td>PB-2026-0412</td><td class="src">S. 1</td></tr>
-            <tr><td>Bestellung</td><td>4500183321</td><td class="src">S. 1</td></tr>
+            <tr><td>Auftrag</td><td>4500183321</td><td class="src">S. 1</td></tr>
             <tr><td>Artikelnr.</td><td>40-118-03</td><td class="src">S. 1</td></tr>
             <tr><td>Charge</td><td>C-77310</td><td class="src">S. 1</td></tr>
             <tr><td>Ø Lagersitz</td><td>50,012 mm ✓</td><td class="src">S. 1</td></tr>
@@ -39,39 +39,25 @@
             <tr><td>Ergebnis</td><td>i. O.</td><td class="src">S. 1</td></tr>
           </tbody>
         </table>
-        <p class="flag-note"><b>Zur Prüfung:</b> Härte handschriftlich eingetragen, Lesung unsicher. Der Datensatz wartet auf Ihre Bestätigung.</p>
+        <p class="flag-note"><b>Zur Prüfung:</b> Härte handschriftlich eingetragen, Lesung unsicher. Der Datensatz wartet auf Bestätigung.</p>
       </div>
     </div>
-    <figcaption class="demo-foot"><span>Fiktive Daten. ✓ = innerhalb der Toleranz aus der Bestellung</span><span>Export als Excel, CSV oder ERP-Importdatei</span></figcaption>
+    <figcaption class="demo-foot"><span>Fiktive Daten. ✓ = innerhalb der Vorgabe</span><span>Export als Excel, CSV oder ERP-Importdatei</span></figcaption>
   </figure>
 </div></section>
 
 <section class="sec sec-white"><div class="wrap split2">
   <div>
-    <h2 class="prose" style="font:700 clamp(24px,2.4vw,30px)/1.2 var(--sans);letter-spacing:-.02em;margin-bottom:24px">So läuft es ab</h2>
+    <h2 class="h-sub">Wie es funktioniert</h2>
     <ol class="steps-list">
-      <li><h3>Prüfbericht kommt an</h3><p>Per E-Mail an eine eigene Adresse oder als Upload in einen Ordner. Scans und PDFs werden gleich behandelt.</p></li>
-      <li><h3>Text und Tabellen werden gelesen</h3><p>Texterkennung und ein Sprachmodell finden die vereinbarten Felder, auch wenn jeder Lieferant ein anderes Layout verwendet.</p></li>
-      <li><h3>Werte werden geprüft</h3><p>Messwerte werden mit den Sollwerten aus Bestellung oder Zeichnung verglichen. Fehlende Felder, unlesbare Stellen und Ausreißer werden markiert.</p></li>
-      <li><h3>Sie bestätigen nur die Ausnahmen</h3><p>Eindeutige Datensätze gehen direkt in den Export. Markierte Datensätze sehen Sie mit dem Ausschnitt aus dem Original nebeneinander.</p></li>
-      <li><h3>Export ins ERP</h3><p>Als Datei im Format, das Ihr ERP einlesen kann. Das Originaldokument bleibt verknüpft.</p></li>
+      <li><h3>Lesen</h3><p>Texterkennung und ein Sprachmodell finden die gesuchten Felder.</p></li>
+      <li><h3>Vergleichen</h3><p>Die Werte werden mit den Vorgaben abgeglichen.</p></li>
+      <li><h3>Markieren</h3><p>Fehlendes und Unlesbares fällt auf, statt still übernommen zu werden.</p></li>
     </ol>
   </div>
-  <div>
-    <dl class="facts" style="grid-template-columns:1fr 1fr">
-      <div><dt>Geeignet ab</dt><dd>etwa 50 Berichten im Monat</dd></div>
-      <div><dt>Formate</dt><dd>PDF, Scan, Foto</dd></div>
-      <div><dt>Typische Felder</dt><dd>8 bis 25 je Format</dd></div>
-      <div><dt>Ihr Aufwand danach</dt><dd>nur markierte Fälle prüfen</dd></div>
-    </dl>
-    <div class="limits" style="margin-top:40px;grid-template-columns:1fr">
-      <div><h3>Was automatisch passiert</h3><ul><li>Lesen gedruckter und digitaler Berichte, auch bei wechselnden Layouts</li><li>Abgleich mit Toleranzen und Bestelldaten</li><li>Verweis auf Seite und Stelle für jedes Feld</li></ul></div>
-      <div><h3>Was nicht automatisch passiert</h3><ul><li>Handschrift wird gelesen, aber immer zur Prüfung vorgelegt</li><li>Freigaben und Sperren von Chargen entscheiden weiterhin Sie</li><li>Eine direkte ERP-Schnittstelle bauen wir nur nach gesondertem Angebot</li></ul></div>
-    </div>
+  <div class="limits">
+    <div><h3>Was der Agent macht</h3><ul><li>Text und Tabellen lesen</li><li>Werte mit Vorgaben vergleichen</li><li>zu jedem Wert die Fundstelle zeigen</li></ul></div>
+    <div><h3>Was beim Menschen bleibt</h3><ul><li>Handschrift und unklare Stellen prüfen</li><li>über Freigabe oder Sperre entscheiden</li></ul></div>
+    <p class="cta-row"><a class="btn btn-primary" href="beispiel-zeichnungen.html">Nächste Demo</a><a class="btn btn-ghost" href="beispiele.html">Alle Demos</a></p>
   </div>
-</div></section>
-
-<section class="sec"><div class="wrap">
-  <div class="note"><strong>Passende Pakete:</strong> Zuerst der <a href="leistungen.html#e2">Dokumenten-Check</a> mit 20 Ihrer Berichte (490 €). Dann die <a href="leistungen.html#p1">Pipeline als Pilot</a> für bis zu 3 Formate (ab 1.900 €) und danach der <a href="leistungen.html#l2">Betrieb</a> für 99 € im Monat.
-    <p class="cta-row" style="margin-top:16px"><a class="btn btn-primary" href="{{SHOP}}/pakete/dokumenten-check">Check im Webshop bestellen</a><a class="btn btn-ghost" href="beispiel-zeichnungen.html">Nächstes Beispiel: Zeichnungen</a></p></div>
 </div></section>

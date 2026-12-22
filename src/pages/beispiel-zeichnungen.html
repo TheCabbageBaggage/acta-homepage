@@ -1,7 +1,7 @@
 <section class="page-head"><div class="wrap">
-  <p class="crumbs"><a href="index.html">Start</a> / <a href="beispiele.html">Beispiele</a> / Technische Zeichnungen</p>
-  <h1>Daten aus technischen Zeichnungen lesen</h1>
-  <p class="lead">Für Angebote, Stammdaten und Arbeitsvorbereitung werden Angaben aus Zeichnungen immer wieder von Hand übertragen: Zeichnungsnummer, Werkstoff, Toleranzen, Änderungsstand. Das Auslesen lässt sich automatisieren, auch bei Kundenzeichnungen mit fremdem Schriftfeld.</p>
+  <p class="crumbs"><a href="index.html">Start</a> / <a href="beispiele.html">Use Cases</a> / Zeichnungen verstehen</p>
+  <h1>Zeichnungen verstehen</h1>
+  <p class="lead">In einer technischen Zeichnung steht viel mehr als die Geometrie. Ein Agent kann die Angaben herauslesen und Versionen vergleichen.</p>
 </div></section>
 
 <section class="sec"><div class="wrap">
@@ -36,30 +36,16 @@
 
 <section class="sec sec-white"><div class="wrap split2">
   <div>
-    <h2 style="font:700 clamp(24px,2.4vw,30px)/1.2 var(--sans);letter-spacing:-.02em;margin-bottom:24px">So läuft es ab</h2>
+    <h2 class="h-sub">Wie es funktioniert</h2>
     <ol class="steps-list">
-      <li><h3>Zeichnungen sammeln</h3><p>Aus einem Ordner, dem PDM-Export oder als Anhang einer Kundenanfrage. Vektor-PDFs und Scans werden gleich behandelt.</p></li>
-      <li><h3>Schriftfeld und Tabellen lesen</h3><p>Die Felder des Schriftfelds, die Änderungstabelle und Stücklisten werden erkannt, auch wenn das Layout von Kunde zu Kunde anders ist.</p></li>
-      <li><h3>Angaben in der Ansicht finden</h3><p>Passmaße, Oberflächenangaben und Hinweise wie Wärmebehandlung werden gesucht und als Liste ausgegeben, jeweils mit Ausschnitt.</p></li>
-      <li><h3>Mit dem Vorgänger vergleichen</h3><p>Liegt eine ältere Revision vor, listet der Vergleich die geänderten Angaben auf, zum Beispiel als Hinweis an die AV.</p></li>
-      <li><h3>Übernahme in Ihre Systeme</h3><p>Als Datei für Stammdaten, Kalkulation oder Prüfplanung. Die Zeichnung bleibt verknüpft.</p></li>
+      <li><h3>Lesen</h3><p>Schriftfeld, Tabellen und Hinweise werden erkannt.</p></li>
+      <li><h3>Ordnen</h3><p>Aus verstreuten Angaben wird eine Liste mit Fundstellen.</p></li>
+      <li><h3>Vergleichen</h3><p>Gibt es eine ältere Version, zeigt der Agent die Unterschiede.</p></li>
     </ol>
   </div>
-  <div>
-    <dl class="facts" style="grid-template-columns:1fr 1fr">
-      <div><dt>Typische Anwendung</dt><dd>Angebotsanfragen, Stammdatenpflege, Änderungsdienst</dd></div>
-      <div><dt>Formate</dt><dd>PDF (Vektor oder Scan), TIFF</dd></div>
-      <div><dt>Schriftfelder</dt><dd>ISO 7200 und kundeneigene Layouts</dd></div>
-      <div><dt>Ihr Aufwand danach</dt><dd>Stichproben und markierte Fälle</dd></div>
-    </dl>
-    <div class="limits" style="margin-top:40px;grid-template-columns:1fr">
-      <div><h3>Was automatisch passiert</h3><ul><li>Lesen von Schriftfeld, Änderungstabelle und Stückliste</li><li>Liste der Passmaße und Oberflächenangaben mit Fundstelle</li><li>Vergleich zweier Revisionen auf Textebene</li></ul></div>
-      <div><h3>Was nicht automatisch passiert</h3><ul><li>Keine Geometrie-Auswertung und keine Umwandlung in CAD-Modelle</li><li>Maßketten und Toleranzanalysen bleiben bei Ihrer Konstruktion</li><li>Unklare Angaben werden markiert, nicht geraten</li></ul></div>
-    </div>
+  <div class="limits">
+    <div><h3>Was der Agent macht</h3><ul><li>Angaben in Text und Tabellen finden</li><li>zwei Versionen vergleichen</li><li>Unklares markieren statt raten</li></ul></div>
+    <div><h3>Was beim Menschen bleibt</h3><ul><li>Geometrie und Toleranzketten beurteilen</li><li>über Änderungen entscheiden</li></ul></div>
+    <p class="cta-row"><a class="btn btn-primary" href="beispiel-fristen.html">Nächste Demo</a><a class="btn btn-ghost" href="beispiele.html">Alle Demos</a></p>
   </div>
-</div></section>
-
-<section class="sec"><div class="wrap">
-  <div class="note"><strong>Passende Pakete:</strong> Im <a href="leistungen.html#e2">Dokumenten-Check</a> testen wir 20 Ihrer Zeichnungen (490 €). Für den laufenden Einsatz die <a href="leistungen.html#p1">Pipeline als Pilot</a> (ab 1.900 €), danach <a href="leistungen.html#l2">Betrieb</a> für 99 € im Monat.
-    <p class="cta-row" style="margin-top:16px"><a class="btn btn-primary" href="{{SHOP}}/pakete/dokumenten-check">Check im Webshop bestellen</a><a class="btn btn-ghost" href="beispiel-fristen.html">Nächstes Beispiel: Fristen</a></p></div>
 </div></section>
