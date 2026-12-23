@@ -61,8 +61,6 @@ PRODUCT_PAGES = {
               ("Lotse: agents propose, people approve – acta.systems",
                "The control centre where 9 of 20 actions are never left to an agent alone. Compared with Zendesk and Intercom Fin.")),
 }
-# Kacheln in Tinte verschwinden auf dunklem Grund, dort gilt die Fassung in Petrol
-DARK_ICON = {"lotse"}
 
 NAV = [("index#produkte", "Produkte"), ("index#arbeitsweise", "Arbeitsweise"), ("index#industrie", "Industrie"),
        ("ueber-uns", "Über uns"), ("kontakt", "Kontakt")]
@@ -197,8 +195,7 @@ def render(lang, name, title, desc, active):
     product = name in PRODUCT_PAGES
     if product:
         body = (SRC / "produkte" / f"{name}.html").read_text(encoding="utf-8") + other_products(name)
-        icon = f"{name}-dunkel" if name in DARK_ICON else name
-        body = body.replace("{{ICON}}", f'<img src="assets/produkte/{icon}.svg" alt="" width="52" height="52">')
+        body = body.replace("{{ICON}}", f'<img src="assets/produkte/{name}.svg" alt="" width="52" height="52">')
     else:
         body = (SRC / ("pages-en" if en else "pages") / f"{name}.html").read_text(encoding="utf-8")
     def part(m):

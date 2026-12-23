@@ -9,6 +9,7 @@
 .p-hero .name img{width:52px;height:52px}
 .p-hero h1{font:600 clamp(40px,5.6vw,76px)/1.02 var(--sans);letter-spacing:-.045em;text-wrap:balance}
 .p-hero h1 span{display:inline-block}
+.p-hero.t-lotse h1 span{display:inline}
 .p-hero .lead{margin-top:26px;font-size:clamp(18px,1.6vw,21px);line-height:1.5;color:var(--ps);max-width:30em}
 .p-hero .bild{display:grid;place-items:center}
 .p-hero .oma-frame{width:100%;max-width:480px}
