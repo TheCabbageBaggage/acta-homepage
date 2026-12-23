@@ -221,6 +221,10 @@ def render(lang, name, title, desc, active):
     else:
         alt = "en/" + EN_NAMES[name] + ".html"
     html = html.replace("{{LANGLINK}}", alt)
+    if product:
+        # Im Browser-Tab steht das Zeichen des Produkts
+        html = html.replace("assets/brand/favicon.svg", f"assets/produkte/{name}-klein.svg")
+        html = re.sub(r'<link rel="icon"[^>]*image/png">\n', "", html)
     html = html.replace("{{HEAD}}", '<link rel="stylesheet" href="assets/produkt.css">\n' if product else "")
     html = brand_words(html)
     html = html.replace("{{LOGO}}", logo).replace("{{JSONLD}}", json_ld(lang, name, title, desc))
