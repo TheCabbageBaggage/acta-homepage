@@ -291,3 +291,5 @@ figure.demo{margin:0}
 .mailto{font:800 clamp(21px,4vw,38px)/1.2 var(--mono);letter-spacing:-.05em;overflow-wrap:anywhere}
 @media(max-width:620px){.lockup img{width:32px;height:32px}.lockup{gap:8px}}
 @media(max-width:1000px){.sec-head{grid-template-columns:minmax(0,1fr);gap:16px}}
+.txt h3 img{width:44px;height:44px;vertical-align:-9px;margin-right:12px}
+.txt .mehr{margin-top:16px;font-weight:600}.ink .txt .mehr a{color:var(--petrol-l)}

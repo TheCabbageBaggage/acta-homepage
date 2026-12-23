@@ -37,6 +37,33 @@ PAGES = [
     ("datenschutz", "Datenschutz – acta.systems", "Datenschutzinformation für diese Website.", ""),
 ]
 
+# Produktseiten: /oma/, /gym/ … Inhalt in src/produkte/<slug>.html, beide Sprachen in einer Datei als [[deutsch|englisch]].
+# Slug: (Titel, Beschreibung) deutsch, dann englisch
+PRODUCT_PAGES = {
+    "oma": (("Oma: Fotos kommen an, Oma muss nichts tun – acta.systems",
+             "Der digitale Bilderrahmen, der im Wohnzimmer keine Bedienung braucht. Mit Vergleich zu Nixplay, Skylight und Aura."),
+            ("Oma: photos arrive, Grandma does nothing – acta.systems",
+             "The digital photo frame that needs no operating in the living room. Compared with Nixplay, Skylight and Aura.")),
+    "gym": (("Gym: drei Sätze, drei Tipps, notiert – acta.systems",
+             "Das Trainingslog mit den Werten vom letzten Mal, Pausen-Timer und 36 Übungen. Mit Vergleich zu Hevy und Strong."),
+            ("Gym: three sets, three taps, logged – acta.systems",
+             "The workout log with last session's numbers, a rest timer and 36 exercises. Compared with Hevy and Strong.")),
+    "kraftkost": (("Kraftkost: dein Ziel setzt ein Mensch – acta.systems",
+                   "Kalorien und Gewicht mit Coach, der den Trend sieht und nicht den Teller. Mit Vergleich zu MyFitnessPal."),
+                  ("Kraftkost: a person sets your target – acta.systems",
+                   "Calories and weight with a coach who sees the trend, not the plate. Compared with MyFitnessPal.")),
+    "clipper": (("Clipper: frag, was du gelesen hast – acta.systems",
+                 "Speichert Artikel, Screenshots und PDFs und antwortet nur daraus, mit Quelle. Mit Vergleich zu Evernote, NotebookLM und Pocket."),
+                ("Clipper: ask what you have read – acta.systems",
+                 "Saves articles, screenshots and PDFs and answers only from those, with sources. Compared with Evernote, NotebookLM and Pocket.")),
+    "lotse": (("Lotse: Agenten schlagen vor, Menschen geben frei – acta.systems",
+               "Die Leitstelle, in der 9 von 20 Handlungen nie ein Agent allein macht. Mit Vergleich zu Zendesk und Intercom Fin."),
+              ("Lotse: agents propose, people approve – acta.systems",
+               "The control centre where 9 of 20 actions are never left to an agent alone. Compared with Zendesk and Intercom Fin.")),
+}
+# Kacheln in Tinte verschwinden auf dunklem Grund, dort gilt die Fassung in Petrol
+DARK_ICON = {"lotse"}
+
 NAV = [("index#produkte", "Produkte"), ("index#arbeitsweise", "Arbeitsweise"), ("index#industrie", "Industrie"),
        ("ueber-uns", "Über uns"), ("kontakt", "Kontakt")]
 
@@ -88,6 +115,8 @@ def brand_words(html):
 
 
 def page_url(lang, name):
+    if name in PRODUCT_PAGES:
+        return BASE + ("/en/" if lang == "en" else "/") + name + "/"
     if lang == "de":
         return BASE + ("/" if name == "index" else f"/{name}.html")
     en = EN_NAMES[name]
@@ -117,19 +146,30 @@ def json_ld(lang, name, title, desc):
          "isPartOf": {"@id": BASE + "/#website"}},
     ]
     if name == "index":
-        graph += [{"@type": "SoftwareApplication", "name": n, "applicationCategory": cat, "url": f"{home}#{n.lower()}",
+        graph += [{"@type": "SoftwareApplication", "name": n, "applicationCategory": cat, "url": page_url(lang, n.lower()),
                    "description": e if en else d, "creator": {"@id": PERSON["@id"]}} for n, cat, d, e in PRODUCTS]
     else:
+        if name in PRODUCT_PAGES:
+            graph += [{"@type": "SoftwareApplication", "name": n, "applicationCategory": cat, "url": url,
+                       "description": e if en else d, "creator": {"@id": PERSON["@id"]}}
+                      for n, cat, d, e in PRODUCTS if n.lower() == name]
         trail = [("Home" if en else "Start", home), (title.split(" – ")[0], url)]
         graph.append({"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": i, "name": n, "item": u} for i, (n, u) in enumerate(trail, 1)]})
     return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)
 
 
+def other_products(name):
+    items = "".join(f'<li><a href="{n.lower()}/"><b>{n}</b><span>[[{d}|{e}]]</span></a></li>'
+                    for n, _, d, e in PRODUCTS if n.lower() != name)
+    return ('<section class="wahl on-dark"><div class="wrap"><h2>[[Die anderen vier|The other four]]</h2>'
+            f'<ul>{items}</ul></div></section>')
+
+
 def write_discovery():
     """sitemap.xml, robots.txt und llms.txt für Suchmaschinen und KI-Suchen."""
     rows = []
-    for name, *_ in PAGES:
+    for name in [p[0] for p in PAGES] + list(PRODUCT_PAGES):
         de, en = page_url("de", name), page_url("en", name)
         alt = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{u}"/>'
                       for l, u in (("de", de), ("en", en), ("x-default", de)))
@@ -138,10 +178,9 @@ def write_discovery():
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
         'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(rows) + "\n</urlset>\n", encoding="utf-8")
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n", encoding="utf-8")
-    home = page_url("en", "index")
     lines = ["# acta.systems", "", "> Software built and run with AI agents, by Dr. Linus Kohl in Vienna, Austria. "
              "Humans decide whenever money, permissions or deletion are involved.", "", "## Products"]
-    lines += [f"- [{n}]({home}#{n.lower()}): {e}" for n, _, _, e in PRODUCTS]
+    lines += [f"- [{n}]({page_url('en', n.lower())}): {e}" for n, _, _, e in PRODUCTS]
     lines += ["", "## Demos with invented data"]
     lines += [f"- [{EN_META[k][0].split(' – ')[0]}]({page_url('en', k)}): {EN_META[k][1]}"
               for k in ("beispiel-pruefberichte", "beispiel-zeichnungen", "beispiel-fristen")]
@@ -155,7 +194,13 @@ def render(lang, name, title, desc, active):
     en = lang == "en"
     layout = (SRC / ("layout-en.html" if en else "layout.html")).read_text(encoding="utf-8")
     logo = (SRC / "logo.svg").read_text(encoding="utf-8")
-    body = (SRC / ("pages-en" if en else "pages") / f"{name}.html").read_text(encoding="utf-8")
+    product = name in PRODUCT_PAGES
+    if product:
+        body = (SRC / "produkte" / f"{name}.html").read_text(encoding="utf-8") + other_products(name)
+        icon = f"{name}-dunkel" if name in DARK_ICON else name
+        body = body.replace("{{ICON}}", f'<img src="assets/produkte/{icon}.svg" alt="" width="52" height="52">')
+    else:
+        body = (SRC / ("pages-en" if en else "pages") / f"{name}.html").read_text(encoding="utf-8")
     def part(m):
         # Skizzen gibt es als .svg oder .html, englische Fassungen haben Vorrang
         dirs = (["partials-en"] if en else []) + ["partials"]
@@ -166,16 +211,20 @@ def render(lang, name, title, desc, active):
                     return f.read_text(encoding="utf-8").strip()
         raise FileNotFoundError(m.group(1))
     body = re.sub(r"\{\{PART:([\w-]+)\}\}", part, body)
+    body = re.sub(r"\[\[(.*?)\|(.*?)\]\]", lambda m: m.group(2 if en else 1), body, flags=re.S)
     html = (layout.replace("{{TITLE}}", title).replace("{{DESC}}", desc).replace("{{URL}}", page_url(lang, name))
             .replace("{{URL_DE}}", page_url("de", name)).replace("{{URL_EN}}", page_url("en", name))
             .replace("{{NAV}}", nav_html(active, NAV_EN if en else NAV, EN_NAMES if en else None))
             .replace("{{BODY}}", body))
     # Sprachumschalter: relativer Link zur Gegenseite
-    if en:
+    if product:
+        alt = f"../{name}/" if en else f"en/{name}/"
+    elif en:
         alt = "../" + ("index.html" if name == "index" else f"{name}.html")
     else:
         alt = "en/" + EN_NAMES[name] + ".html"
     html = html.replace("{{LANGLINK}}", alt)
+    html = html.replace("{{HEAD}}", '<link rel="stylesheet" href="assets/produkt.css">\n' if product else "")
     html = brand_words(html)
     html = html.replace("{{LOGO}}", logo).replace("{{JSONLD}}", json_ld(lang, name, title, desc))
     if en:
@@ -184,11 +233,16 @@ def render(lang, name, title, desc, active):
                       lambda m: f'href="{EN_NAMES.get(m.group(1), m.group(1))}.html{m.group(2) or ""}"', html)
         html = html.replace('href="assets/', 'href="../assets/').replace('src="assets/', 'src="../assets/')
         html = html.replace('href="../../', 'href="../')
-    assert "{{" not in html, f"offener Platzhalter in {lang}/{name}"
-    out = ROOT / ("en" if en else "") / f"{EN_NAMES[name] if en else name}.html"
-    out.parent.mkdir(exist_ok=True)
+    assert "{{" not in html and "[[" not in html, f"offener Platzhalter in {lang}/{name}"
+    if product:
+        # Die Seite liegt einen Ordner tiefer, alle relativen Verweise gehen eine Ebene höher
+        html = re.sub(r'(href|src)="(?!https?:|mailto:|data:|#|/)', r'\1="../', html)
+        out = ROOT / ("en" if en else "") / name / "index.html"
+    else:
+        out = ROOT / ("en" if en else "") / f"{EN_NAMES[name] if en else name}.html"
+    out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(html, encoding="utf-8")
-    print(f"{lang}/{out.name}  {len(html)//1024} KB")
+    print(f"{out.relative_to(ROOT)}  {len(html)//1024} KB")
 
 
 def build():
@@ -199,6 +253,9 @@ def build():
             if (SRC / "pages-en" / f"{name}.html").exists():
                 t, d = EN_META[name]
                 render("en", name, t, d, active)
+    for name, (de, en) in PRODUCT_PAGES.items():
+        render("de", name, *de, "")
+        render("en", name, *en, "")
     write_discovery()
 
 

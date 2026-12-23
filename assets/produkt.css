@@ -1,0 +1,150 @@
+/* Produktseiten: /oma/ /gym/ /kraftkost/ /clipper/ /lotse/ */
+.p-hero{--pb:var(--petrol);--pf:#fff;--ps:#d3e2e5;background:var(--pb);color:var(--pf);overflow:hidden}
+.p-hero.t-oma{--pb:var(--petrol-d)}
+.p-hero.t-kraftkost{--pb:var(--petrol-l);--pf:var(--ink);--ps:#1d3338}
+.p-hero.t-clipper{--pb:var(--petrol-xl);--pf:var(--ink);--ps:var(--ink2)}
+.p-hero.t-lotse{--pb:var(--ink);--ps:#b9c4c6}
+.p-in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:center;min-height:min(640px,78vh);padding:64px 0}
+.p-hero .name{display:flex;align-items:center;gap:12px;font:600 20px/1.2 var(--sans);margin-bottom:28px}
+.p-hero .name img{width:52px;height:52px}
+.p-hero h1{font:600 clamp(40px,5.6vw,76px)/1.02 var(--sans);letter-spacing:-.045em;text-wrap:balance}
+.p-hero h1 span{display:inline-block}
+.p-hero .lead{margin-top:26px;font-size:clamp(18px,1.6vw,21px);line-height:1.5;color:var(--ps);max-width:30em}
+.p-hero .bild{display:grid;place-items:center}
+.p-hero .oma-frame{width:100%;max-width:480px}
+.p-hero .phone{width:264px}
+.p-hero .phone:not(.light){box-shadow:inset 0 0 0 2px #2b3a3d,0 26px 44px -18px rgba(7,16,18,.6)}
+.p-hero .phone .ph-n{font-size:46px}
+
+/* Der Beweis: eine große Grafik je Produkt */
+.bew{padding:104px 0}
+.bew h2,.vgl h2{font:600 clamp(30px,3.9vw,52px)/1.08 var(--sans);letter-spacing:-.035em;max-width:17em;text-wrap:balance}
+.bew .sub{margin-top:16px;font-size:18px;color:var(--ink2);max-width:38em}
+.bew .fig{margin-top:52px}
+.fussn{margin-top:20px;font-size:14px;color:var(--muted);max-width:52em}
+
+/* Drei Aussagen, Zahl links */
+.aus{list-style:none;margin:0;padding:0}
+.aussagen{background:var(--white);padding:28px 0}
+.aus li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:center;padding:40px 0;border-top:1px solid var(--line)}
+.aus li:first-child{border-top:0}
+.aus .z{font:600 clamp(58px,8vw,112px)/.95 var(--sans);letter-spacing:-.045em;color:var(--petrol);white-space:nowrap}
+.aus .z small{font-size:.36em;letter-spacing:-.02em;margin-left:.4em}
+.aus h3{font:600 clamp(21px,2vw,27px)/1.25 var(--sans);letter-spacing:-.02em}
+.aus p{margin-top:8px;font-size:17px;color:var(--ink2);max-width:34em}
+
+/* Vergleich */
+.vgl{padding:104px 0}
+.vgl table{width:100%;border-collapse:collapse;margin-top:44px;table-layout:fixed}
+.vgl th,.vgl td{text-align:left;vertical-align:top;padding:26px 28px}
+.vgl thead th{font:600 16px/1.3 var(--sans);padding-top:18px;padding-bottom:18px}
+.vgl thead th:first-child,.vgl tbody th{width:22%;padding-left:0}
+.vgl tbody th{font:600 19px/1.3 var(--sans);letter-spacing:-.01em}
+.vgl tbody tr{border-top:1px solid #d9d2c6}
+.vgl td{font-size:17px;line-height:1.5;color:var(--ink2)}
+.vgl td b{color:inherit;font-weight:600}
+.vgl .wir{background:var(--petrol-d);color:#fff}
+.vgl thead .wir{border-radius:16px 16px 0 0}.vgl tbody tr:last-child .wir{border-radius:0 0 16px 16px}
+.vgl tbody .wir{box-shadow:inset 0 1px 0 #2f5a63}
+.vgl .fussn{margin-top:24px}
+
+.stand{background:var(--paper2);padding:64px 0}
+.stand .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 56px}
+.stand h2{font:600 22px/1.3 var(--sans);letter-spacing:-.015em}
+.stand p{margin-top:8px;font-size:17px;color:var(--ink2);max-width:34em}
+.wahl{background:var(--ink);padding:56px 0}
+.wahl h2{font:600 22px/1.3 var(--sans);color:var(--paper)}
+.wahl ul{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.wahl a{display:block;height:100%;padding:22px 24px 26px;background:#13292e;color:var(--paper);text-decoration:none}
+.wahl li:first-child a{border-radius:16px 0 0 16px}.wahl li:last-child a{border-radius:0 16px 16px 0}
+.wahl a:hover{background:var(--petrol)}
+.wahl a:focus-visible{outline:3px solid #fff;outline-offset:-5px}
+.wahl b{display:block;font:600 21px/1.2 var(--sans)}
+.wahl span{display:block;margin-top:6px;font-size:15px;line-height:1.45;color:#b9c4c6}
+
+/* Oma: Weg eines Fotos */
+.weg-f{display:grid;grid-template-columns:minmax(0,1fr) 90px minmax(0,1.5fr);align-items:stretch}
+.weg-f>div{border-radius:16px;padding:32px}
+.weg-f .a{background:var(--white)}
+.weg-f .b{background:var(--petrol-d);color:#fff}
+.weg-f svg{align-self:center;width:100%}
+.weg-f h3{font:600 20px/1.3 var(--sans)}
+.weg-f ol{margin:18px 0 0;padding:0;list-style:none;counter-reset:n}
+.weg-f li{counter-increment:n;display:flex;align-items:center;gap:14px;padding:12px 0;font-size:17px;border-top:1px solid var(--line)}
+.weg-f li::before{content:counter(n);font:700 15px/30px var(--mono);width:30px;height:30px;text-align:center;border-radius:50%;background:var(--petrol-xl);flex:none}
+.weg-f .b .null{color:#fff;font:600 clamp(110px,15vw,210px)/.85 var(--sans);letter-spacing:-.07em;margin:20px 0 14px}
+.weg-f .b p{font-size:18px;color:#d3e2e5}
+
+/* Gym: Papier gegen Tippen */
+.duell{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.duell>div{border-radius:16px;padding:32px}
+.duell .p{background:var(--paper2)}.duell .g{background:var(--petrol);color:#fff}
+.duell h3{font:600 20px/1.3 var(--sans)}
+.duell .r{display:grid;grid-template-columns:64px 1fr 1fr;gap:10px;align-items:center;margin-top:12px;font-size:16px}
+.duell .g .r{grid-template-columns:64px 1fr 56px}
+.duell .kst{height:56px;border-radius:8px;display:grid;place-items:center;font:700 19px var(--mono)}
+.duell .p .kst{background:#fff;box-shadow:inset 0 0 0 2px #9a9284;color:#3b4a8a;font-family:"Segoe Print","Bradley Hand",cursive}
+.duell .g .kst{background:#1d4a52;color:#d3e2e5}
+.duell .g .ok{background:#fff;color:var(--petrol)}
+.duell .sum{margin-top:26px;font:600 clamp(26px,2.7vw,36px)/1.15 var(--sans);letter-spacing:-.03em}
+
+/* Kraftkost: was der Coach sieht */
+.sicht{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:4px}
+.sicht>div{padding:32px;background:var(--white)}
+.sicht>div:first-child{border-radius:16px 0 0 16px}
+.sicht>div:last-child{border-radius:0 16px 16px 0;background:var(--ink);color:#fff}
+.sicht h3{font:600 20px/1.3 var(--sans)}
+.sicht ul{list-style:none;margin:18px 0 0;padding:0}
+.sicht li{padding:14px 0;border-top:1px solid #2a3a3e;font-size:18px;display:flex;gap:12px;align-items:center}
+.sicht li svg{width:20px;height:20px;flex:none}
+.sicht .kurve{width:100%;height:auto;display:block;margin-top:18px}
+.leg{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:10px;font-size:15px;color:var(--ink2)}
+.leg span{display:inline-flex;align-items:center;gap:8px}
+.leg i{width:10px;height:10px;border-radius:50%;background:var(--petrol-l)}.leg i.l{width:22px;height:3px;border-radius:2px;background:var(--petrol)}
+
+/* Clipper: Balken 50 gegen 10.000 */
+.menge{display:grid;gap:26px}
+.menge .z{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-size:18px;margin-bottom:10px}
+.menge .z b{font:600 clamp(26px,3vw,40px)/1 var(--sans);letter-spacing:-.04em}
+.menge i{display:block;height:44px;border-radius:0 4px 4px 0;background:var(--petrol)}
+.menge i.k{background:#8a8375}
+.antw{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;width:100%;max-width:440px}
+.antw .f{justify-self:end;background:var(--petrol);color:#fff;border-radius:16px 16px 4px 16px;padding:14px 18px;font-size:17px;max-width:88%}
+.antw .t{background:#fff;border-radius:16px 16px 16px 4px;padding:18px 20px;font-size:17px;line-height:1.55}
+.antw sup{font:700 12px var(--mono);background:var(--petrol-xl);color:var(--petrol-d);border-radius:4px;padding:2px 5px;margin-left:3px}
+.antw ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.antw li{display:grid;grid-template-columns:28px 1fr auto;align-items:center;background:rgba(255,255,255,.6);border-radius:10px;padding:11px 14px;font-size:15px}
+.antw li b{font:700 13px var(--mono);color:var(--petrol)}.antw li span{color:var(--muted);font-size:14px}
+
+/* Lotse: 20 Handlungen */
+.k20{display:grid;grid-template-columns:7fr 4fr 9fr;gap:16px}
+.k20 h3{font:600 18px/1.3 var(--sans);min-height:2.6em;display:flex;align-items:end}
+.k20 .n{font:600 clamp(54px,7vw,96px)/1 var(--sans);letter-spacing:-.06em}
+.k20 ul{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:4px}
+.k20 li{min-height:84px;padding:12px;font-size:14px;line-height:1.3;background:var(--petrol-xl);border-radius:6px;hyphens:auto}
+.k20 .m li{background:var(--petrol-l)}.k20 .h li{background:var(--petrol-d);color:#fff}
+.p-hero .card-l{max-width:420px;padding:26px}
+.p-hero .card-l .cl-t{font-size:22px}.p-hero .card-l .cl-p{font-size:16px}
+
+@media(max-width:900px){
+  .p-in{grid-template-columns:minmax(0,1fr);gap:44px;padding:48px 0 56px;min-height:0}
+  .bew,.vgl{padding:72px 0}
+  .weg-f{grid-template-columns:minmax(0,1fr)}.weg-f svg{width:56px;justify-self:center;transform:rotate(90deg);margin:14px 0}
+  .duell,.sicht,.stand .wrap,.k20{grid-template-columns:minmax(0,1fr)}
+  .k20{gap:36px}.k20 h3{min-height:0}
+  .sicht>div:first-child{border-radius:16px 16px 0 0}.sicht>div:last-child{border-radius:0 0 16px 16px}
+  .wahl ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wahl li a,.wahl li:first-child a,.wahl li:last-child a{border-radius:10px}
+  .aus li{grid-template-columns:minmax(0,1fr);gap:14px;padding:32px 0}
+  .vgl table,.vgl tbody,.vgl tr,.vgl td,.vgl tbody th{display:block;width:auto}
+  .vgl thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .vgl tbody tr{border-top:0;margin-top:36px}
+  .vgl tbody th{padding:0 0 10px}
+  .vgl td{padding:16px 18px;background:var(--white)}
+  .vgl td::before{content:attr(data-t);display:block;font-weight:600;font-size:14px;margin-bottom:4px}
+  .vgl td:has(>b:first-child)::before{display:none}
+  .vgl td:not(.wir){border-radius:12px 12px 0 0}
+  .vgl tbody tr .wir,.vgl tbody tr:last-child .wir{border-radius:0 0 12px 12px;background:var(--petrol-d)}
+}
+@media(max-width:620px){.sicht .kurve text{font-size:25px}}
+@media(max-width:520px){.weg-f>div,.duell>div,.sicht>div{padding:24px 20px}.wahl a{padding:18px}}
