@@ -26,7 +26,7 @@ python3 src/build.py          # nach jeder Änderung an src/
 ```
 
 Seiten: Start, Use Cases (Berichte, Zeichnungen, Termine), Über uns, Kontakt, Impressum,
-Datenschutz. Im Datenschutz fehlt noch die Speicherdauer der Server-Protokolle (markierter Platzhalter).
+Datenschutz. Der Datenschutz nennt 14 Tage für Server-Protokolle. Das entspricht der Log-Rotation von Traefik (`/etc/logrotate.d/traefik-access`).
 
 ## Suchmaschinen und KI-Suchen
 
