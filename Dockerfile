@@ -1,5 +1,5 @@
 FROM python:3-alpine
-COPY *.html /www/
+COPY *.html sitemap.xml robots.txt llms.txt /www/
 COPY en /www/en
 COPY assets /www/assets
 WORKDIR /www

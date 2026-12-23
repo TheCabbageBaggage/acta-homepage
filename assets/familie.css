@@ -1,0 +1,27 @@
+/* Gemeinsamer Baustein von cabbagebaggage.net, actalab.org und actasystems.eu.
+   Liegt in allen drei Projekten unverändert; Änderungen immer in allen dreien machen. */
+.fam{background:#071012;color:#a9b6b9;font:500 13px/1.3 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+.fam-in{max-width:1160px;width:calc(100% - 48px);margin:0 auto;display:flex;align-items:center;gap:4px 26px;min-height:38px;flex-wrap:wrap}
+.fam a{color:#a9b6b9;text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:38px}
+.fam a::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--d)}
+.fam a:hover,.fam a[aria-current]{color:#fff}
+.fam a[aria-current]{box-shadow:inset 0 -2px 0 var(--d)}
+.fam a:focus-visible{outline:2px solid var(--d);outline-offset:2px}
+.fam .c{--d:#9ccc65}.fam .l{--d:#e0946c}.fam .s{--d:#8fb4ba}
+.weg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.weg a{display:block;padding:26px 26px 30px;text-decoration:none;color:#071012;background:var(--b)}
+.weg a:first-child{border-radius:16px 0 0 16px}.weg a:last-child{border-radius:0 16px 16px 0}
+.weg .c{--b:#c5e1a5}.weg .l{--b:#e0946c}.weg .s{--b:#8fb4ba}
+.weg b{display:block;font:800 21px/1.2 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;letter-spacing:-.04em}
+.weg span{display:block;margin-top:10px;font-size:15.5px;line-height:1.5}
+.weg a:hover b{text-decoration:underline;text-underline-offset:4px}
+.weg a:focus-visible{outline:3px solid #fff;outline-offset:-6px}
+.weg [aria-current]{box-shadow:inset 0 -7px 0 rgba(7,16,18,.45)}
+@media(max-width:760px){
+  .fam-in{width:calc(100% - 32px);gap:0 16px;font-size:12px}
+  .fam a{gap:6px}
+  .weg{grid-template-columns:1fr}
+  .weg a:first-child{border-radius:16px 16px 0 0}.weg a:last-child{border-radius:0 0 16px 16px}
+}
+/* automatisch gesetzte Markennamen (nur actasystems.eu) bleiben hier einfarbig */
+.fam .bw-s,.weg .bw,.weg .bw-s{display:inline;margin:0;font:inherit;color:inherit}

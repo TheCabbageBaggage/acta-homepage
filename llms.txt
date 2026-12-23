@@ -1,0 +1,22 @@
+# acta.systems
+
+> Software built and run with AI agents, by Dr. Linus Kohl in Vienna, Austria. Humans decide whenever money, permissions or deletion are involved.
+
+## Products
+- [Oma](https://actasystems.eu/en/#oma): Digital photo frame for the whole family
+- [Gym](https://actasystems.eu/en/#gym): Workout log with 36 exercises and a rest timer
+- [Kraftkost](https://actasystems.eu/en/#kraftkost): Calories and weight, with a daily target set by a coach
+- [Clipper](https://actasystems.eu/en/#clipper): Saves links, screenshots and PDFs and answers questions about them with sources
+- [Lotse](https://actasystems.eu/en/#lotse): Control centre where agents triage incidents and humans decide
+
+## Demos with invented data
+- [Demo: reading reports](https://actasystems.eu/en/example-inspection-reports.html): How an agent reads values from reports and flags uncertain ones.
+- [Demo: understanding drawings](https://actasystems.eu/en/example-drawings.html): How an agent reads details from drawings and compares versions.
+- [Demo: keeping track of dates](https://actasystems.eu/en/example-deadlines.html): How an agent spots deadlines in documents and sends reminders.
+
+## Related sites
+- [acta.lab](https://actalab.org/en/): AI lab with prototypes and a course
+- [cabbagebaggage](https://cabbagebaggage.net/en/): the Linux homelab behind it
+
+## Contact
+- [Imprint](https://actasystems.eu/en/imprint.html)

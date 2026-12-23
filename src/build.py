@@ -5,84 +5,78 @@ Inhalte:  src/pages/<name>.html  (nur der Inhalt von <main>)
 Rahmen:   src/layout.html        (Kopf, Navigation, Fuß)
 Stil:     assets/site.css
 
-Aufruf:   python3 src/build.py      → schreibt <name>.html ins Repo-Wurzelverzeichnis
+Aufruf:   python3 src/build.py      → schreibt <name>.html, sitemap.xml, robots.txt und llms.txt ins Repo-Wurzelverzeichnis
 
-Platzhalter in Seiten: {{SHOP}} (Webshop-Adresse), {{LOGO}} (Logo als SVG),
-{{PART:name}} (fügt src/partials/name.svg ein).
+Platzhalter in Seiten: {{LOGO}} (Logo als SVG),
+{{PART:name}} (fügt src/partials/name.svg oder name.html ein).
 "acta.systems" im sichtbaren Text wird automatisch zweifarbig gesetzt.
 """
-import pathlib, re
+import json, pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
-SHOP = "https://shop.actasystems.eu"
 BASE = "https://actasystems.eu"
 
 # Datei, Seitentitel, Beschreibung, aktiver Menüpunkt
 PAGES = [
-    ("index", "acta.systems – KI für technische Dokumente in Industrie-KMU",
-     "acta.systems wertet Prüfberichte, Zeichnungen und technische Unterlagen mit KI aus. Festpreis-Pakete vom Check bis zum Betrieb, gehostet in der EU, jede Antwort mit Quelle.", ""),
-    ("leistungen", "Leistungen und Preise – acta.systems",
-     "Sieben Pakete mit festem Umfang, fester Lieferzeit und Festpreis: Dokumenten-Check, Sicherheitscheck, Pipeline- und Wissensassistent-Pilot, Betrieb.", "leistungen"),
-    ("beispiele", "Beispiele – acta.systems",
-     "Drei Beispiele aus der Praxis: Prüfberichte auswerten, Schriftfelder aus technischen Zeichnungen lesen, Fristen aus Dokumenten erkennen und erinnern.", "beispiele"),
-    ("beispiel-pruefberichte", "Beispiel: Prüfberichte automatisch auswerten – acta.systems",
-     "Wie aus gescannten Prüfberichten ein Datensatz mit Quellenangabe für das ERP wird, und was dabei nicht automatisch passiert.", "beispiele"),
-    ("beispiel-zeichnungen", "Beispiel: Daten aus technischen Zeichnungen – acta.systems",
-     "Schriftfeld, Werkstoff, Revision und Toleranzangaben aus technischen Zeichnungen lesen und Revisionsstände vergleichen.", "beispiele"),
-    ("beispiel-fristen", "Beispiel: Fristen erkennen und erinnern – acta.systems",
-     "Prüf-, Kalibrier- und Kündigungsfristen aus Bescheinigungen und Verträgen lesen und rechtzeitig daran erinnern.", "beispiele"),
-    ("vorgehen", "Vorgehen – acta.systems",
-     "Vom Erstgespräch über Check und Pilot bis zum Betrieb: Ablauf, Abnahme, Datenschutz und Sicherheit.", "vorgehen"),
+    ("index", "acta.systems – Software, gebaut und betrieben mit KI-Agenten",
+     "Fünf Produkte, entwickelt mit KI-Agenten: Oma (Fotorahmen), Gym (Trainingslog), Kraftkost (Kalorien), Clipper (Wissensspeicher) und Lotse (Leitstelle).", ""),
+    ("beispiele", "Automatisierungs-Use-Cases für die Industrie – acta.systems",
+     "Drei Demos mit erfundenen Daten: Berichte lesen, Zeichnungen verstehen, Termine im Blick behalten.", ""),
+    ("beispiel-pruefberichte", "Demo: Berichte lesen – acta.systems",
+     "Wie ein Agent Werte aus Berichten liest und Unsicheres markiert.", ""),
+    ("beispiel-zeichnungen", "Demo: Zeichnungen verstehen – acta.systems",
+     "Wie ein Agent Angaben aus Zeichnungen liest und Versionen vergleicht.", ""),
+    ("beispiel-fristen", "Demo: Termine im Blick behalten – acta.systems",
+     "Wie ein Agent Fristen in Dokumenten erkennt und daran erinnert.", ""),
     ("ueber-uns", "Über uns – acta.systems",
-     "Wer hinter acta.systems steht und wie wir arbeiten.", "ueber-uns"),
-    ("faq", "Häufige Fragen – acta.systems",
-     "Antworten zu Daten, Ablauf, Preisen, Abnahme und Technik.", "faq"),
+     "Woher die Produkte von acta.systems kommen und wie mit KI-Agenten gearbeitet wird.", "ueber-uns"),
     ("kontakt", "Kontakt – acta.systems",
-     "Erstgespräch vereinbaren oder eine Frage stellen.", "kontakt"),
+     "Fragen und Hinweise an acta.systems.", "kontakt"),
     ("impressum", "Impressum – acta.systems", "Impressum und Offenlegung.", ""),
     ("datenschutz", "Datenschutz – acta.systems", "Datenschutzinformation für diese Website.", ""),
 ]
 
-NAV = [("leistungen", "Leistungen"), ("beispiele", "Beispiele"), ("vorgehen", "Vorgehen"),
-       ("ueber-uns", "Über uns"), ("faq", "FAQ"), ("kontakt", "Kontakt")]
+NAV = [("index#produkte", "Produkte"), ("index#arbeitsweise", "Arbeitsweise"), ("index#industrie", "Industrie"),
+       ("ueber-uns", "Über uns"), ("kontakt", "Kontakt")]
 
 # ---------- Englisch (Ausgabe unter /en/) ----------
 # Quell-Schlüssel (deutsch) → englischer Dateiname. Links in src/pages-en/ verwenden die deutschen
 # Schlüssel wie in src/pages/; build.py schreibt sie für /en/ auf die englischen Namen um.
-EN_NAMES = {"index": "index", "leistungen": "services", "beispiele": "examples",
+EN_NAMES = {"index": "index", "beispiele": "examples",
             "beispiel-pruefberichte": "example-inspection-reports", "beispiel-zeichnungen": "example-drawings",
-            "beispiel-fristen": "example-deadlines", "vorgehen": "process", "ueber-uns": "about",
-            "faq": "faq", "kontakt": "contact", "impressum": "imprint", "datenschutz": "privacy"}
+            "beispiel-fristen": "example-deadlines", "ueber-uns": "about",
+            "kontakt": "contact", "impressum": "imprint", "datenschutz": "privacy"}
 EN_META = {
-    "index": ("acta.systems – AI for technical documents in industrial SMEs",
-              "acta.systems extracts data from inspection reports, drawings and technical documents. Fixed-price packages from first check to operation, hosted in the EU, every answer with its source."),
-    "leistungen": ("Services and prices – acta.systems",
-                   "Seven packages with fixed scope, fixed delivery time and fixed price: document check, security check, pipeline and knowledge assistant pilots, operation."),
-    "beispiele": ("Examples – acta.systems",
-                  "Three examples: reading inspection reports, title blocks of technical drawings, and deadlines in certificates and contracts."),
-    "beispiel-pruefberichte": ("Example: extracting inspection reports – acta.systems",
-                               "How scanned inspection reports become a record with source references for your ERP, and what is not automated."),
-    "beispiel-zeichnungen": ("Example: data from technical drawings – acta.systems",
-                             "Reading title block, material, revision and tolerances from technical drawings and comparing revisions."),
-    "beispiel-fristen": ("Example: finding deadlines and sending reminders – acta.systems",
-                         "Reading inspection, calibration and notice periods from certificates and contracts and reminding the right person in time."),
-    "vorgehen": ("Process – acta.systems", "From the first call through check and pilot to operation: steps, acceptance, data protection and security."),
-    "ueber-uns": ("About – acta.systems", "Who is behind acta.systems and how we work."),
-    "faq": ("FAQ – acta.systems", "Answers on data, process, prices, acceptance and technology."),
-    "kontakt": ("Contact – acta.systems", "Book an intro call or ask a question."),
+    "index": ("acta.systems – software built and run with AI agents",
+              "Five products developed with AI agents: Oma (photo frame), Gym (workout log), Kraftkost (calories), Clipper (saved knowledge) and Lotse (control centre)."),
+    "beispiele": ("Automation use cases for industry – acta.systems",
+     "Three demos with invented data: reading reports, understanding drawings, keeping track of dates."),
+    "beispiel-pruefberichte": ("Demo: reading reports – acta.systems",
+     "How an agent reads values from reports and flags uncertain ones."),
+    "beispiel-zeichnungen": ("Demo: understanding drawings – acta.systems",
+     "How an agent reads details from drawings and compares versions."),
+    "beispiel-fristen": ("Demo: keeping track of dates – acta.systems",
+     "How an agent spots deadlines in documents and sends reminders."),
+    "ueber-uns": ("About – acta.systems",
+     "Where the products come from and how the work with AI agents is done."),
+    "kontakt": ("Contact – acta.systems",
+     "Questions and comments for acta.systems."),
     "impressum": ("Imprint – acta.systems", "Legal notice and disclosure."),
     "datenschutz": ("Privacy – acta.systems", "Privacy information for this website."),
 }
-NAV_EN = [("leistungen", "Services"), ("beispiele", "Examples"), ("vorgehen", "Process"),
-          ("ueber-uns", "About"), ("faq", "FAQ"), ("kontakt", "Contact")]
+NAV_EN = [("index#produkte", "Products"), ("index#arbeitsweise", "How we work"), ("index#industrie", "Industry"),
+          ("ueber-uns", "About"), ("kontakt", "Contact")]
 
 
 def nav_html(active, nav=None, names=None):
     nav = nav or NAV
     names = names or {k: k for k, _ in NAV + [("index", "")]}
+    def link(k):
+        page, _, anchor = k.partition("#")
+        return f"{names.get(page, page)}.html" + (f"#{anchor}" if anchor else "")
     return "".join(
-        f'<a href="{names.get(k, k)}.html"{" aria-current=\"page\"" if k == active else ""}>{t}</a>' for k, t in nav)
+        f'<a href="{link(k)}"{" aria-current=\"page\"" if k == active else ""}>{t}</a>' for k, t in nav)
 
 
 def brand_words(html):
@@ -100,16 +94,77 @@ def page_url(lang, name):
     return BASE + ("/en/" if en == "index" else f"/en/{en}.html")
 
 
+PERSON = {"@type": "Person", "@id": "https://actalab.org/#linus-kohl", "name": "Dr. Linus Kohl",
+          "sameAs": ["https://github.com/TheCabbageBaggage"]}
+# Name, Kategorie laut schema.org, Kurzbeschreibung deutsch und englisch
+PRODUCTS = [
+    ("Oma", "MultimediaApplication", "Digitaler Bilderrahmen für die ganze Familie", "Digital photo frame for the whole family"),
+    ("Gym", "HealthApplication", "Trainingslog mit 36 Übungen und Pausen-Timer", "Workout log with 36 exercises and a rest timer"),
+    ("Kraftkost", "HealthApplication", "Kalorien und Gewicht, das Tagesziel legt ein Coach fest", "Calories and weight, with a daily target set by a coach"),
+    ("Clipper", "ProductivityApplication", "Speichert Links, Screenshots und PDFs und beantwortet Fragen dazu mit Quelle", "Saves links, screenshots and PDFs and answers questions about them with sources"),
+    ("Lotse", "BusinessApplication", "Leitstelle, in der Agenten Störungen einordnen und Menschen entscheiden", "Control centre where agents triage incidents and humans decide"),
+]
+
+
+def json_ld(lang, name, title, desc):
+    """Strukturierte Daten, nur mit Angaben, die auch sichtbar auf der Seite stehen."""
+    en, url, home = lang == "en", page_url(lang, name), page_url(lang, "index")
+    graph = [
+        {"@type": "WebSite", "@id": BASE + "/#website", "url": BASE + "/", "name": "acta.systems",
+         "inLanguage": ["de", "en"], "publisher": {"@id": PERSON["@id"]}},
+        PERSON,
+        {"@type": "WebPage", "@id": url, "url": url, "name": title, "description": desc, "inLanguage": lang,
+         "isPartOf": {"@id": BASE + "/#website"}},
+    ]
+    if name == "index":
+        graph += [{"@type": "SoftwareApplication", "name": n, "applicationCategory": cat, "url": f"{home}#{n.lower()}",
+                   "description": e if en else d, "creator": {"@id": PERSON["@id"]}} for n, cat, d, e in PRODUCTS]
+    else:
+        trail = [("Home" if en else "Start", home), (title.split(" – ")[0], url)]
+        graph.append({"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": i, "name": n, "item": u} for i, (n, u) in enumerate(trail, 1)]})
+    return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)
+
+
+def write_discovery():
+    """sitemap.xml, robots.txt und llms.txt für Suchmaschinen und KI-Suchen."""
+    rows = []
+    for name, *_ in PAGES:
+        de, en = page_url("de", name), page_url("en", name)
+        alt = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{u}"/>'
+                      for l, u in (("de", de), ("en", en), ("x-default", de)))
+        rows += [f"  <url><loc>{u}</loc>{alt}</url>" for u in (de, en)]
+    (ROOT / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+        'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(rows) + "\n</urlset>\n", encoding="utf-8")
+    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n", encoding="utf-8")
+    home = page_url("en", "index")
+    lines = ["# acta.systems", "", "> Software built and run with AI agents, by Dr. Linus Kohl in Vienna, Austria. "
+             "Humans decide whenever money, permissions or deletion are involved.", "", "## Products"]
+    lines += [f"- [{n}]({home}#{n.lower()}): {e}" for n, _, _, e in PRODUCTS]
+    lines += ["", "## Demos with invented data"]
+    lines += [f"- [{EN_META[k][0].split(' – ')[0]}]({page_url('en', k)}): {EN_META[k][1]}"
+              for k in ("beispiel-pruefberichte", "beispiel-zeichnungen", "beispiel-fristen")]
+    lines += ["", "## Related sites", "- [acta.lab](https://actalab.org/en/): AI lab with prototypes and a course",
+              "- [cabbagebaggage](https://cabbagebaggage.net/en/): the Linux homelab behind it", "", "## Contact",
+              f"- [Imprint]({page_url('en', 'impressum')})", ""]
+    (ROOT / "llms.txt").write_text("\n".join(lines), encoding="utf-8")
+
+
 def render(lang, name, title, desc, active):
     en = lang == "en"
     layout = (SRC / ("layout-en.html" if en else "layout.html")).read_text(encoding="utf-8")
     logo = (SRC / "logo.svg").read_text(encoding="utf-8")
     body = (SRC / ("pages-en" if en else "pages") / f"{name}.html").read_text(encoding="utf-8")
     def part(m):
-        f = SRC / "partials-en" / f"{m.group(1)}.svg"
-        if not (en and f.exists()):
-            f = SRC / "partials" / f"{m.group(1)}.svg"
-        return f.read_text(encoding="utf-8")
+        # Skizzen gibt es als .svg oder .html, englische Fassungen haben Vorrang
+        dirs = (["partials-en"] if en else []) + ["partials"]
+        for d in dirs:
+            for ext in ("svg", "html"):
+                f = SRC / d / f"{m.group(1)}.{ext}"
+                if f.exists():
+                    return f.read_text(encoding="utf-8").strip()
+        raise FileNotFoundError(m.group(1))
     body = re.sub(r"\{\{PART:([\w-]+)\}\}", part, body)
     html = (layout.replace("{{TITLE}}", title).replace("{{DESC}}", desc).replace("{{URL}}", page_url(lang, name))
             .replace("{{URL_DE}}", page_url("de", name)).replace("{{URL_EN}}", page_url("en", name))
@@ -122,7 +177,7 @@ def render(lang, name, title, desc, active):
         alt = "en/" + EN_NAMES[name] + ".html"
     html = html.replace("{{LANGLINK}}", alt)
     html = brand_words(html)
-    html = html.replace("{{LOGO}}", logo).replace("{{SHOP}}", SHOP)
+    html = html.replace("{{LOGO}}", logo).replace("{{JSONLD}}", json_ld(lang, name, title, desc))
     if en:
         # interne Links auf englische Dateinamen, Assets eine Ebene höher
         html = re.sub(r'href="([\w-]+)\.html(#[\w-]*)?"',
@@ -144,6 +199,7 @@ def build():
             if (SRC / "pages-en" / f"{name}.html").exists():
                 t, d = EN_META[name]
                 render("en", name, t, d, active)
+    write_discovery()
 
 
 if __name__ == "__main__":
