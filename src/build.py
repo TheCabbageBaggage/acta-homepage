@@ -5,13 +5,13 @@ Inhalte:  src/pages/<name>.html  (nur der Inhalt von <main>)
 Rahmen:   src/layout.html        (Kopf, Navigation, Fuß)
 Stil:     assets/site.css
 
-Aufruf:   python3 src/build.py      → schreibt <name>.html ins Repo-Wurzelverzeichnis
+Aufruf:   python3 src/build.py      → schreibt <name>.html, sitemap.xml, robots.txt und llms.txt ins Repo-Wurzelverzeichnis
 
 Platzhalter in Seiten: {{LOGO}} (Logo als SVG),
 {{PART:name}} (fügt src/partials/name.svg oder name.html ein).
 "acta.systems" im sichtbaren Text wird automatisch zweifarbig gesetzt.
 """
-import pathlib, re
+import json, pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
@@ -20,7 +20,7 @@ BASE = "https://actasystems.eu"
 # Datei, Seitentitel, Beschreibung, aktiver Menüpunkt
 PAGES = [
     ("index", "acta.systems – Software, gebaut und betrieben mit KI-Agenten",
-     "acta.systems entwickelt Oma, Gym, Kraftkost, Clipper und Lotse mit KI-Agenten. Dazu Demos für die Industrie.", ""),
+     "Fünf Produkte, entwickelt mit KI-Agenten: Oma (Fotorahmen), Gym (Trainingslog), Kraftkost (Kalorien), Clipper (Wissensspeicher) und Lotse (Leitstelle).", ""),
     ("beispiele", "Automatisierungs-Use-Cases für die Industrie – acta.systems",
      "Drei Demos mit erfundenen Daten: Berichte lesen, Zeichnungen verstehen, Termine im Blick behalten.", ""),
     ("beispiel-pruefberichte", "Demo: Berichte lesen – acta.systems",
@@ -49,7 +49,7 @@ EN_NAMES = {"index": "index", "beispiele": "examples",
             "kontakt": "contact", "impressum": "imprint", "datenschutz": "privacy"}
 EN_META = {
     "index": ("acta.systems – software built and run with AI agents",
-              "acta.systems develops Oma, Gym, Kraftkost, Clipper and Lotse with AI agents. Plus demos for industry."),
+              "Five products developed with AI agents: Oma (photo frame), Gym (workout log), Kraftkost (calories), Clipper (saved knowledge) and Lotse (control centre)."),
     "beispiele": ("Automation use cases for industry – acta.systems",
      "Three demos with invented data: reading reports, understanding drawings, keeping track of dates."),
     "beispiel-pruefberichte": ("Demo: reading reports – acta.systems",
@@ -94,6 +94,63 @@ def page_url(lang, name):
     return BASE + ("/en/" if en == "index" else f"/en/{en}.html")
 
 
+PERSON = {"@type": "Person", "@id": "https://actalab.org/#linus-kohl", "name": "Dr. Linus Kohl",
+          "sameAs": ["https://github.com/TheCabbageBaggage"]}
+# Name, Kategorie laut schema.org, Kurzbeschreibung deutsch und englisch
+PRODUCTS = [
+    ("Oma", "MultimediaApplication", "Digitaler Bilderrahmen für die ganze Familie", "Digital photo frame for the whole family"),
+    ("Gym", "HealthApplication", "Trainingslog mit 36 Übungen und Pausen-Timer", "Workout log with 36 exercises and a rest timer"),
+    ("Kraftkost", "HealthApplication", "Kalorien und Gewicht, das Tagesziel legt ein Coach fest", "Calories and weight, with a daily target set by a coach"),
+    ("Clipper", "ProductivityApplication", "Speichert Links, Screenshots und PDFs und beantwortet Fragen dazu mit Quelle", "Saves links, screenshots and PDFs and answers questions about them with sources"),
+    ("Lotse", "BusinessApplication", "Leitstelle, in der Agenten Störungen einordnen und Menschen entscheiden", "Control centre where agents triage incidents and humans decide"),
+]
+
+
+def json_ld(lang, name, title, desc):
+    """Strukturierte Daten, nur mit Angaben, die auch sichtbar auf der Seite stehen."""
+    en, url, home = lang == "en", page_url(lang, name), page_url(lang, "index")
+    graph = [
+        {"@type": "WebSite", "@id": BASE + "/#website", "url": BASE + "/", "name": "acta.systems",
+         "inLanguage": ["de", "en"], "publisher": {"@id": PERSON["@id"]}},
+        PERSON,
+        {"@type": "WebPage", "@id": url, "url": url, "name": title, "description": desc, "inLanguage": lang,
+         "isPartOf": {"@id": BASE + "/#website"}},
+    ]
+    if name == "index":
+        graph += [{"@type": "SoftwareApplication", "name": n, "applicationCategory": cat, "url": f"{home}#{n.lower()}",
+                   "description": e if en else d, "creator": {"@id": PERSON["@id"]}} for n, cat, d, e in PRODUCTS]
+    else:
+        trail = [("Home" if en else "Start", home), (title.split(" – ")[0], url)]
+        graph.append({"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": i, "name": n, "item": u} for i, (n, u) in enumerate(trail, 1)]})
+    return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)
+
+
+def write_discovery():
+    """sitemap.xml, robots.txt und llms.txt für Suchmaschinen und KI-Suchen."""
+    rows = []
+    for name, *_ in PAGES:
+        de, en = page_url("de", name), page_url("en", name)
+        alt = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{u}"/>'
+                      for l, u in (("de", de), ("en", en), ("x-default", de)))
+        rows += [f"  <url><loc>{u}</loc>{alt}</url>" for u in (de, en)]
+    (ROOT / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+        'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(rows) + "\n</urlset>\n", encoding="utf-8")
+    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n", encoding="utf-8")
+    home = page_url("en", "index")
+    lines = ["# acta.systems", "", "> Software built and run with AI agents, by Dr. Linus Kohl in Vienna, Austria. "
+             "Humans decide whenever money, permissions or deletion are involved.", "", "## Products"]
+    lines += [f"- [{n}]({home}#{n.lower()}): {e}" for n, _, _, e in PRODUCTS]
+    lines += ["", "## Demos with invented data"]
+    lines += [f"- [{EN_META[k][0].split(' – ')[0]}]({page_url('en', k)}): {EN_META[k][1]}"
+              for k in ("beispiel-pruefberichte", "beispiel-zeichnungen", "beispiel-fristen")]
+    lines += ["", "## Related sites", "- [acta.lab](https://actalab.org/en/): AI lab with prototypes and a course",
+              "- [cabbagebaggage](https://cabbagebaggage.net/en/): the Linux homelab behind it", "", "## Contact",
+              f"- [Imprint]({page_url('en', 'impressum')})", ""]
+    (ROOT / "llms.txt").write_text("\n".join(lines), encoding="utf-8")
+
+
 def render(lang, name, title, desc, active):
     en = lang == "en"
     layout = (SRC / ("layout-en.html" if en else "layout.html")).read_text(encoding="utf-8")
@@ -120,7 +177,7 @@ def render(lang, name, title, desc, active):
         alt = "en/" + EN_NAMES[name] + ".html"
     html = html.replace("{{LANGLINK}}", alt)
     html = brand_words(html)
-    html = html.replace("{{LOGO}}", logo)
+    html = html.replace("{{LOGO}}", logo).replace("{{JSONLD}}", json_ld(lang, name, title, desc))
     if en:
         # interne Links auf englische Dateinamen, Assets eine Ebene höher
         html = re.sub(r'href="([\w-]+)\.html(#[\w-]*)?"',
@@ -142,6 +199,7 @@ def build():
             if (SRC / "pages-en" / f"{name}.html").exists():
                 t, d = EN_META[name]
                 render("en", name, t, d, active)
+    write_discovery()
 
 
 if __name__ == "__main__":

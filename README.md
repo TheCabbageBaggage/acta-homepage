@@ -26,8 +26,12 @@ python3 src/build.py          # nach jeder Änderung an src/
 ```
 
 Seiten: Start, Use Cases (Berichte, Zeichnungen, Termine), Über uns, Kontakt, Impressum,
-Datenschutz. Impressum und Datenschutz sind Entwürfe
-mit markierten Platzhaltern und müssen vor der Veröffentlichung ergänzt werden.
+Datenschutz. Im Datenschutz fehlt noch die Speicherdauer der Server-Protokolle (markierter Platzhalter).
+
+## Suchmaschinen und KI-Suchen
+
+`build.py` erzeugt auch `sitemap.xml`, `robots.txt`, `llms.txt` und die strukturierten Daten (JSON-LD) im Kopf jeder Seite.
+Produktnamen und Kurzbeschreibungen dafür stehen in `PRODUCTS`. Nur Angaben eintragen, die auch auf der Seite sichtbar sind.
 
 ## Englische Fassung
 
