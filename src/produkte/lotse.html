@@ -1,0 +1,42 @@
+<section class="p-hero t-lotse on-dark"><div class="wrap p-in">
+  <div>
+    <p class="name">{{ICON}}Lotse</p>
+    <h1>[[<span>Agenten schlagen vor.</span> <span>Menschen geben frei.</span>|<span>Agents propose.</span> <span>People approve.</span>]]</h1>
+    <p class="lead">[[Störungen, Anfragen und Alarme aller Produkte an einer Stelle. Was heikel ist, kommt als Karte aufs Handy.|Incidents, requests and alerts from every product in one place. Anything sensitive reaches your phone as a card.]]</p>
+  </div>
+  <div class="bild">{{PART:p-lotse}}</div>
+</div></section>
+
+<section class="bew"><div class="wrap">
+  <h2>[[9 von 20 Handlungen macht nie ein Agent allein|9 of 20 actions are never left to an agent alone]]</h2>
+  <p class="sub">[[Das ist der ganze Katalog. Was nicht darin steht, gilt als heikel und geht an einen Menschen.|This is the whole catalogue. Anything not listed counts as sensitive and goes to a person.]]</p>
+  <div class="fig k20">
+    <div><h3>[[Agent darf|Agent may]]</h3><p class="n">7</p><ul><li>[[Ticket und Logs lesen|Read ticket and logs]]</li><li>[[Zustand lesen|Read service status]]</li><li>[[Ticket einordnen|Triage ticket]]</li><li>[[Diagnose schreiben|Write diagnosis]]</li><li>[[Vorgang anlegen|Open a ticket]]</li><li>[[Ohne Eingriff lösen|Resolve without intervention]]</li><li>[[Rückmeldung geben|Reply with status]]</li></ul></div>
+    <div class="m"><h3>[[Nur mit freigegebener Anleitung|Only with an approved runbook]]</h3><p class="n">4</p><ul><li>[[Cache leeren|Clear cache]]</li><li>[[Dateien aufräumen|Tidy up files]]</li><li>[[Kleine Kon&shy;figuration|Minor config]]</li><li>[[Kleiner Patch|Minor patch]]</li></ul></div>
+    <div class="h"><h3>[[Immer ein Mensch|Always a person]]</h3><p class="n">9</p><ul><li>[[Code ausliefern|Release code]]</li><li>[[Dienst umstellen|Reconfigure service]]</li><li>[[Großes Update|Major update]]</li><li>[[Firewall ändern|Change firewall]]</li><li>[[Rechte ändern|Change permissions]]</li><li>[[Anleitung ändern|Change a runbook]]</li><li>[[Mail-Regeln ändern|Change mail rules]]</li><li>[[Daten löschen|Delete data]]</li><li>[[Kritischer Neustart|Critical restart]]</li></ul></div>
+  </div>
+</div></section>
+
+<section class="aussagen"><div class="wrap"><ul class="aus">
+  <li><p class="z">1<small>[[Not-Aus|kill switch]]</small></p><div><h3>[[Ein Schalter stoppt alle Agenten|One switch stops every agent]]</h3><p>[[Danach beginnt kein Agent mehr eine neue Handlung. Nur Ergebnisse schon begonnener Schritte kommen noch herein.|After that, no agent starts anything new. Only results of steps already under way still come in.]]</p></div></li>
+  <li><p class="z">3<small>[[Mal|times]]</small></p><div><h3>[[Wiederholt sich eine Störung, wird sie zum Problem|A repeated incident becomes a problem]]</h3><p>[[Drei gleiche Störungen in 30 Tagen öffnen von selbst die Suche nach der Ursache.|Three identical incidents within 30 days open a root-cause ticket automatically.]]</p></div></li>
+  <li><p class="z">30<small>[[Tage|days]]</small></p><div><h3>[[Verbessert ist erst, was nachgemessen wurde|Nothing is improved until it is measured again]]</h3><p>[[Jede Verbesserung braucht ein messbares Ziel. Nach 30 Tagen legt Lotse sie zur Prüfung vor.|Every improvement needs a measurable goal. After 30 days Lotse brings it back for review.]]</p></div></li>
+</ul></div></section>
+
+<section class="vgl"><div class="wrap">
+  <h2>[[Wann gilt ein Fall als gelöst?|When does a case count as solved?]]</h2>
+  <table>
+    <thead><tr><th>[[Frage|Question]]</th><th>[[Bekannte Systeme|Well-known systems]]</th><th class="wir">Lotse</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">[[Niemand meldet sich mehr|Nobody writes back]]</th><td data-t="Zendesk"><b>Zendesk:</b> [[eine automatische Lösung zählt im Chat <a href="https://support.zendesk.com/hc/en-us/articles/5352026794010">nach 2 Stunden ohne Aktivität</a>, bei E-Mail nach 72.|in messaging, an automated resolution counts <a href="https://support.zendesk.com/hc/en-us/articles/5352026794010">after 2 hours of inactivity</a>, for email after 72.]]</td><td class="wir" data-t="Lotse">[[Der Fall bleibt nach der Lösung 7 Tage offen für Widerspruch. „Nein, noch nicht“ öffnet ihn wieder.|After a fix, the case stays open to objection for 7 days. “No, not yet” reopens it.]]</td></tr>
+      <tr><th scope="row">[[Wer sagt, dass es gelöst ist?|Who says it is solved?]]</th><td data-t="Zendesk"><b>Zendesk:</b> [[ein <a href="https://support.zendesk.com/hc/en-us/articles/5352026794010">Sprachmodell prüft das Gespräch</a>.|a <a href="https://support.zendesk.com/hc/en-us/articles/5352026794010">language model checks the conversation</a>.]]</td><td class="wir" data-t="Lotse">[[Gefragt wird, wer den Fall gemeldet hat.|The person who reported it gets asked.]]</td></tr>
+      <tr><th scope="row">[[Was zählt als Beleg?|What counts as proof?]]</th><td data-t="Intercom Fin"><b>Intercom Fin:</b> [[geht jemand ohne weitere Frage, gilt das als <a href="https://www.intercom.com/help/en/articles/8205718-fin-ai-agent-outcomes">angenommene Lösung</a>.|if someone leaves without asking again, that is an <a href="https://www.intercom.com/help/en/articles/8205718-fin-ai-agent-outcomes">assumed resolution</a>.]]</td><td class="wir" data-t="Lotse">[[Ein Agent muss einen Nachweis mitschicken, sonst nimmt Lotse die Lösung nicht an.|An agent has to submit evidence, or Lotse rejects the resolution.]]</td></tr>
+    </tbody>
+  </table>
+  <p class="fussn">[[Herstellerangaben, abgerufen am 23. Dezember 2026. Zendesk und Intercom verwenden diese Zählung für die Abrechnung ihrer KI-Agenten.|Vendors' own statements, retrieved 23 December 2026. Zendesk and Intercom use this count to bill for their AI agents.]]</p>
+</div></section>
+
+<section class="stand"><div class="wrap">
+  <div><h2>[[Wo Lotse steht|Where Lotse stands]]</h2><p>[[Eigenbedarf, erste Ausbaustufe. Derzeit im Beobachtungsmodus: Agenten schlagen vor und führen nichts aus.|For our own use, first stage. Currently in observation mode: agents suggest and carry out nothing.]]</p></div>
+  <div><h2>[[Noch nicht gemessen|Not measured yet]]</h2><p>[[Wie viele Minuten vom Alarm bis zur Lösung vergehen, verglichen mit der Zeit davor.|How many minutes pass from alert to fix, compared with before.]]</p></div>
+</div></section>
